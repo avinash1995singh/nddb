@@ -361,7 +361,7 @@
         .summary-item .label { font-size: 10px; opacity: 0.9; }
         .summary-item .value { font-size: 18px; font-weight: 700; margin-top: 2px; }
         
-        /* Modal */
+        /* Modal - Fixed for Mobile */
         .modal {
             display: none;
             position: fixed;
@@ -373,6 +373,7 @@
             z-index: 1000;
             align-items: flex-end;
             justify-content: center;
+            overflow: hidden;
         }
         
         .modal.active { display: flex; }
@@ -383,14 +384,24 @@
             max-width: 500px;
             border-radius: 20px 20px 0 0;
             padding: 20px;
-            max-height: 90vh;
+            padding-bottom: 30px;
+            max-height: 85vh;
             overflow-y: auto;
-            animation: slideUp 0.3s ease;
+            -webkit-overflow-scrolling: touch;
+            animation: slideUp 0.3s ease forwards;
+            position: relative;
         }
         
         @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Prevent body scroll when modal open */
+        body.modal-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
         }
         
         .modal-header {
@@ -563,8 +574,22 @@
                             <div class="value" id="sumAmt">₹0</div>
                         </div>
                         <div class="summary-item">
-                            <div class="label">Total</div>
+                            <div class="label">Total Claim</div>
                             <div class="value" id="sumTotal">₹0</div>
+                        </div>
+                    </div>
+                    <div class="summary-row" style="margin-top:8px;">
+                        <div class="summary-item" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                            <div class="label">Lodging</div>
+                            <div class="value" id="sumLodging">₹0</div>
+                        </div>
+                        <div class="summary-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <div class="label">Meals</div>
+                            <div class="value" id="sumMeals">₹0</div>
+                        </div>
+                        <div class="summary-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <div class="label">Cash</div>
+                            <div class="value" id="sumCash">₹0</div>
                         </div>
                     </div>
                 </div>
@@ -830,10 +855,12 @@
             document.getElementById('profileEmpNo').value = p.empNo || '';
             document.getElementById('profileEmpType').value = p.empType || 'OnRoll';
             document.getElementById('profileModal').classList.add('active');
+            document.body.classList.add('modal-open');
         }
         
         function closeProfileModal() {
             document.getElementById('profileModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
         }
         
         function saveProfile() {
@@ -911,15 +938,21 @@
                 document.getElementById('sumKm').textContent = '0';
                 document.getElementById('sumAmt').textContent = '₹0';
                 document.getElementById('sumTotal').textContent = '₹0';
+                document.getElementById('sumLodging').textContent = '₹0';
+                document.getElementById('sumMeals').textContent = '₹0';
+                document.getElementById('sumCash').textContent = '₹0';
                 return;
             }
             
             let html = '';
-            let sumKm = 0, sumAmt = 0, sumTotal = 0;
+            let sumKm = 0, sumAmt = 0, sumLodging = 0, sumMeals = 0, sumCash = 0, sumTotal = 0;
             
             entries.forEach(e => {
                 sumKm += e.totalKm || 0;
                 sumAmt += e.amount || 0;
+                sumLodging += e.lodging || 0;
+                sumMeals += e.meals || 0;
+                sumCash += e.cash || 0;
                 sumTotal += e.total || 0;
                 
                 html += `
@@ -933,6 +966,9 @@
                         <span>🛣️ ${e.totalKm || 0} km</span>
                         <span>⏱️ ${e.duration || '-'}</span>
                         <span>💰 ₹${e.amount || 0}</span>
+                        ${e.lodging ? `<span>🏨 ₹${e.lodging}</span>` : ''}
+                        ${e.meals ? `<span>🍽️ ₹${e.meals}</span>` : ''}
+                        ${e.cash ? `<span>💵 ₹${e.cash}</span>` : ''}
                         <span class="entry-total">Total: ₹${e.total}</span>
                     </div>
                     <div class="entry-actions">
@@ -947,6 +983,9 @@
             document.getElementById('sumKm').textContent = sumKm;
             document.getElementById('sumAmt').textContent = '₹' + sumAmt;
             document.getElementById('sumTotal').textContent = '₹' + sumTotal;
+            document.getElementById('sumLodging').textContent = '₹' + sumLodging;
+            document.getElementById('sumMeals').textContent = '₹' + sumMeals;
+            document.getElementById('sumCash').textContent = '₹' + sumCash;
         }
         
         function openEntryModal() {
@@ -956,10 +995,12 @@
             clearEntryForm();
             document.getElementById('entryDate').value = document.getElementById('startDate').value;
             document.getElementById('entryModal').classList.add('active');
+            document.body.classList.add('modal-open');
         }
         
         function closeEntryModal() {
             document.getElementById('entryModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
             editingId = null;
         }
         
