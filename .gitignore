@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.env
+template_structure.txt
+check_template.js
+output.xlsx
+

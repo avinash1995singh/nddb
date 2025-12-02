@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Travel Expense</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            font-size: 14px;
+        }
+        
+        /* ===== LOGIN ===== */
+        .login-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .login-card h1 { font-size: 24px; color: #333; margin-bottom: 8px; }
+        .login-card p { color: #888; margin-bottom: 25px; font-size: 13px; }
+        
+        .login-card input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .login-card input:focus { border-color: #667eea; outline: none; }
+        
+        .login-card button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* ===== APP ===== */
+        .app-page { display: none; }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 { font-size: 18px; font-weight: 600; }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .header-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .user-name {
+            background: rgba(255,255,255,0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        /* Profile Bar - Always visible compact */
+        .profile-bar {
+            background: white;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .profile-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .profile-info span {
+            background: #f0f2f5;
+            padding: 4px 10px;
+            border-radius: 15px;
+        }
+        
+        .profile-info span b { color: #333; }
+        
+        .edit-profile-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        /* Main Content */
+        .main-content { padding: 10px; }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-header h2 {
+            font-size: 14px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* Date Selector */
+        .date-selector {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .date-input-group {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .date-input-group label {
+            display: block;
+            font-size: 10px;
+            color: #888;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .date-input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        
+        .date-input-group input:focus { border-color: #667eea; outline: none; }
+        
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.col-2 { grid-column: span 2; }
+        
+        .form-group label {
+            font-size: 10px;
+            color: #888;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 14px;
+            background: white;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.2s;
+        }
+        
+        .btn:active { transform: scale(0.96); }
+        
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; }
+        .btn-danger { background: #ff4757; color: white; }
+        .btn-warning { background: #ffa502; color: white; }
+        .btn-block { width: 100%; }
+        .btn-sm { padding: 8px 14px; font-size: 12px; }
+        
+        /* Entry Table */
+        .entries-list { margin-top: 10px; }
+        
+        .entry-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .entry-date {
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .entry-type {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .entry-route {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+        
+        .entry-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 11px;
+        }
+        
+        .entry-details span {
+            background: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: #666;
+        }
+        
+        .entry-total {
+            background: #667eea !important;
+            color: white !important;
+            font-weight: 600;
+        }
+        
+        .entry-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        
+        .entry-actions button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .entry-actions .edit-btn { background: #ffa502; color: white; }
+        .entry-actions .delete-btn { background: #ff4757; color: white; }
+        
+        /* Summary */
+        .summary-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .summary-item {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .summary-item .label { font-size: 10px; opacity: 0.9; }
+        .summary-item .value { font-size: 18px; font-weight: 700; margin-top: 2px; }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        .modal.active { display: flex; }
+        
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 { font-size: 18px; color: #333; }
+        
+        .modal-close {
+            background: #f0f2f5;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 13px;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #888;
+            font-size: 10px;
+        }
+        
+        .nav-item.active { color: #667eea; }
+        .nav-item .icon { font-size: 20px; display: block; margin-bottom: 2px; }
+        
+        /* Tabs content */
+        .tab-content { display: none; padding-bottom: 70px; }
+        .tab-content.active { display: block; }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+        
+        .empty-state .icon { font-size: 48px; margin-bottom: 10px; }
+        
+        /* Hidden */
+        .hidden { display: none !important; }
+        
+        /* Responsive */
+        @media (max-width: 400px) {
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-group.col-2 { grid-column: span 2; }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div class="login-page" id="loginPage">
+        <div class="login-card">
+            <h1>🚗 Travel Expense</h1>
+            <p>Mobile number se login karo</p>
+            <input type="tel" id="loginMobile" placeholder="Mobile Number" maxlength="10" inputmode="numeric">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p style="margin-top:15px; font-size:11px; color:#aaa;">Naya user? Details daal ke login karo!</p>
+            <button onclick="forgotPassword()" style="background:none; border:none; color:#667eea; font-size:12px; margin-top:10px; cursor:pointer; text-decoration:underline;">
+                🔑 Forgot Password?
+            </button>
+        </div>
+    </div>
+    
+    <!-- APP PAGE -->
+    <div class="app-page" id="appPage">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <h1>🚗 Travel Expense</h1>
+                <div class="header-actions">
+                    <button class="header-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <div class="user-name" id="userName">👤 Loading...</div>
+        </div>
+        
+        <!-- Profile Bar -->
+        <div class="profile-bar">
+            <div class="profile-info" id="profileInfo">
+                <span><b>Name:</b> -</span>
+            </div>
+            <button class="edit-profile-btn" onclick="openProfileModal()">✏️ Edit</button>
+        </div>
+        
+        <!-- Tab: Entries -->
+        <div class="tab-content active" id="tabEntries">
+            <div class="main-content">
+                <!-- Date Selector -->
+                <div class="card">
+                    <div class="date-selector">
+                        <div class="date-input-group">
+                            <label>Start Date</label>
+                            <input type="date" id="startDate" onchange="loadEntries()">
+                        </div>
+                        <div class="date-input-group">
+                            <label>End Date</label>
+                            <input type="date" id="endDate" onchange="loadEntries()">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Add Entry Button -->
+                <button class="btn btn-primary btn-block" onclick="openEntryModal()">
+                    ➕ Add New Entry
+                </button>
+                
+                <!-- Entries List -->
+                <div class="card" style="margin-top:10px;">
+                    <div class="card-header">
+                        <h2>📋 Entries</h2>
+                        <span id="entryCount" style="color:#888; font-size:12px;">0 entries</span>
+                    </div>
+                    <div class="entries-list" id="entriesList">
+                        <div class="empty-state">
+                            <div class="icon">📝</div>
+                            <p>Koi entry nahi hai</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <div class="summary-item">
+                            <div class="label">KM</div>
+                            <div class="value" id="sumKm">0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="label">Amount</div>
+                            <div class="value" id="sumAmt">₹0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="label">Total</div>
+                            <div class="value" id="sumTotal">₹0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab: Export -->
+        <div class="tab-content" id="tabExport">
+            <div class="main-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📥 Download Excel</h2>
+                    </div>
+                    <p style="color:#666; margin-bottom:15px; font-size:13px;">Selected date range ki entries Excel file mein download karo.</p>
+                    
+                    <div class="date-selector">
+                        <div class="date-input-group">
+                            <label>Start Date</label>
+                            <input type="date" id="exportStart">
+                        </div>
+                        <div class="date-input-group">
+                            <label>End Date</label>
+                            <input type="date" id="exportEnd">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-success btn-block" style="margin-top:20px;" onclick="downloadExcel()">
+                        📥 Download Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="showTab('Entries')">
+                <span class="icon">📝</span>
+                Entries
+            </button>
+            <button class="nav-item" onclick="showTab('Export')">
+                <span class="icon">📥</span>
+                Export
+            </button>
+        </div>
+    </div>
+    
+    <!-- PROFILE MODAL -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👤 Edit Profile</h3>
+                <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            </div>
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group col-2">
+                    <label>Name</label>
+                    <input type="text" id="profileName" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Designation</label>
+                    <input type="text" id="profileDesignation" placeholder="Designation">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" id="profileDepartment" placeholder="Department">
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="profileLocation" placeholder="Location">
+                </div>
+                <div class="form-group">
+                    <label>Emp No.</label>
+                    <input type="text" id="profileEmpNo" placeholder="Emp No.">
+                </div>
+                <div class="form-group col-2">
+                    <label>Employment Type</label>
+                    <select id="profileEmpType">
+                        <option value="OnRoll">OnRoll</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-success btn-block" style="margin-top:20px;" onclick="saveProfile()">
+                💾 Save Profile
+            </button>
+        </div>
+    </div>
+    
+    <!-- ENTRY MODAL -->
+    <div class="modal" id="entryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="entryModalTitle">➕ Add Entry</h3>
+                <button class="modal-close" onclick="closeEntryModal()">✕</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group col-2">
+                    <label>Date</label>
+                    <input type="date" id="entryDate">
+                </div>
+                <div class="form-group col-2">
+                    <label>Type</label>
+                    <select id="entryType">
+                        <option value="B">B - Bike</option>
+                        <option value="O">O - Other</option>
+                        <option value="L">L - Lodging</option>
+                        <option value="F">F - Flat</option>
+                        <option value="I">I - Incidental</option>
+                    </select>
+                </div>
+                <div class="form-group col-2">
+                    <label>From</label>
+                    <input type="text" id="entryFrom" placeholder="City">
+                </div>
+                <div class="form-group col-2">
+                    <label>To</label>
+                    <input type="text" id="entryTo" placeholder="City">
+                </div>
+                <div class="form-group">
+                    <label>Start KM</label>
+                    <input type="number" id="entryStartKm" inputmode="numeric">
+                </div>
+                <div class="form-group">
+                    <label>Start Time</label>
+                    <input type="time" id="entryStartTime">
+                </div>
+                <div class="form-group">
+                    <label>End KM</label>
+                    <input type="number" id="entryEndKm" inputmode="numeric">
+                </div>
+                <div class="form-group">
+                    <label>End Time</label>
+                    <input type="time" id="entryEndTime">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="entryAmount" inputmode="numeric">
+                </div>
+                <div class="form-group">
+                    <label>Lodging</label>
+                    <input type="number" id="entryLodging" inputmode="numeric">
+                </div>
+                <div class="form-group">
+                    <label>Meals</label>
+                    <input type="number" id="entryMeals" inputmode="numeric">
+                </div>
+                <div class="form-group">
+                    <label>Cash</label>
+                    <input type="number" id="entryCash" inputmode="numeric">
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" style="margin-top:20px;" id="saveEntryBtn" onclick="saveEntry()">
+                💾 Save Entry
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let userData = {};
+        let editingId = null;
+        
+        // Init
+        window.onload = () => {
+            const saved = localStorage.getItem('currentUser');
+            if (saved) {
+                currentUser = saved;
+                loadUserData();
+                showApp();
+            }
+        };
+        
+        // Forgot Password
+        function forgotPassword() {
+            const mobile = document.getElementById('loginMobile').value.trim();
+            if (!mobile || mobile.length < 10) {
+                alert('Pehle mobile number daalo!');
+                return;
+            }
+            
+            const existing = localStorage.getItem('user_' + mobile);
+            if (existing) {
+                const data = JSON.parse(existing);
+                alert('📱 Mobile: ' + mobile + '\n🔑 Password: ' + data.password);
+            } else {
+                alert('❌ Is number se koi account nahi hai!\n\nNaya account banane ke liye password daalke login karo.');
+            }
+        }
+        
+        // Login
+        function login() {
+            const mobile = document.getElementById('loginMobile').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!mobile || mobile.length < 10) { alert('Valid mobile number daalo!'); return; }
+            if (!password) { alert('Password daalo!'); return; }
+            
+            const existing = localStorage.getItem('user_' + mobile);
+            if (existing) {
+                const data = JSON.parse(existing);
+                if (data.password !== password) { alert('Wrong password!'); return; }
+                userData = data;
+            } else {
+                userData = {
+                    mobile, password,
+                    profile: { name: '', designation: '', department: '', location: '', empNo: '', empType: 'OnRoll' },
+                    entries: []
+                };
+                saveUserData();
+            }
+            
+            currentUser = mobile;
+            localStorage.setItem('currentUser', mobile);
+            showApp();
+            
+            if (!userData.profile.name) {
+                setTimeout(() => openProfileModal(), 500);
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+        
+        function showApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('appPage').style.display = 'block';
+            document.getElementById('userName').textContent = '📱 ' + currentUser;
+            
+            updateProfileBar();
+            setDefaultDates();
+            loadEntries();
+        }
+        
+        function loadUserData() {
+            const data = localStorage.getItem('user_' + currentUser);
+            if (data) userData = JSON.parse(data);
+        }
+        
+        function saveUserData() {
+            localStorage.setItem('user_' + currentUser, JSON.stringify(userData));
+        }
+        
+        // Profile
+        function updateProfileBar() {
+            const p = userData.profile || {};
+            let html = '';
+            if (p.name) html += `<span><b>${p.name}</b></span>`;
+            if (p.designation) html += `<span>${p.designation}</span>`;
+            if (p.department) html += `<span>${p.department}</span>`;
+            if (p.location) html += `<span>📍${p.location}</span>`;
+            if (!html) html = '<span style="color:#888;">Profile setup karo →</span>';
+            document.getElementById('profileInfo').innerHTML = html;
+        }
+        
+        function openProfileModal() {
+            const p = userData.profile || {};
+            document.getElementById('profileName').value = p.name || '';
+            document.getElementById('profileDesignation').value = p.designation || '';
+            document.getElementById('profileDepartment').value = p.department || '';
+            document.getElementById('profileLocation').value = p.location || '';
+            document.getElementById('profileEmpNo').value = p.empNo || '';
+            document.getElementById('profileEmpType').value = p.empType || 'OnRoll';
+            document.getElementById('profileModal').classList.add('active');
+        }
+        
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('active');
+        }
+        
+        function saveProfile() {
+            userData.profile = {
+                name: document.getElementById('profileName').value,
+                designation: document.getElementById('profileDesignation').value,
+                department: document.getElementById('profileDepartment').value,
+                location: document.getElementById('profileLocation').value,
+                empNo: document.getElementById('profileEmpNo').value,
+                empType: document.getElementById('profileEmpType').value
+            };
+            saveUserData();
+            updateProfileBar();
+            closeProfileModal();
+            showToast('Profile saved! ✓');
+        }
+        
+        // Tabs
+        function showTab(name) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('tab' + name).classList.add('active');
+            event.target.closest('.nav-item').classList.add('active');
+            
+            if (name === 'Export') {
+                document.getElementById('exportStart').value = document.getElementById('startDate').value;
+                document.getElementById('exportEnd').value = document.getElementById('endDate').value;
+            }
+        }
+        
+        // Dates
+        function setDefaultDates() {
+            const today = new Date();
+            const first = new Date(today.getFullYear(), today.getMonth(), 1);
+            const last = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+            document.getElementById('startDate').value = fmt(first);
+            document.getElementById('endDate').value = fmt(last);
+        }
+        
+        function fmt(d) { return d.toISOString().split('T')[0]; }
+        
+        function formatDate(s) {
+            if (!s) return '';
+            const d = new Date(s);
+            return d.getDate().toString().padStart(2,'0') + '-' + (d.getMonth()+1).toString().padStart(2,'0') + '-' + d.getFullYear();
+        }
+        
+        function formatTime(s) {
+            if (!s) return '';
+            const [h, m] = s.split(':');
+            const hr = parseInt(h);
+            return (hr % 12 || 12) + ':' + m + (hr >= 12 ? 'pm' : 'am');
+        }
+        
+        // Entries
+        function loadEntries() {
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+            
+            let entries = userData.entries || [];
+            if (start && end) {
+                entries = entries.filter(e => e.date >= start && e.date <= end);
+            }
+            entries.sort((a,b) => new Date(a.date) - new Date(b.date));
+            
+            renderEntries(entries);
+        }
+        
+        function renderEntries(entries) {
+            const container = document.getElementById('entriesList');
+            
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">📝</div><p>Koi entry nahi hai</p></div>';
+                document.getElementById('entryCount').textContent = '0 entries';
+                document.getElementById('sumKm').textContent = '0';
+                document.getElementById('sumAmt').textContent = '₹0';
+                document.getElementById('sumTotal').textContent = '₹0';
+                return;
+            }
+            
+            let html = '';
+            let sumKm = 0, sumAmt = 0, sumTotal = 0;
+            
+            entries.forEach(e => {
+                sumKm += e.totalKm || 0;
+                sumAmt += e.amount || 0;
+                sumTotal += e.total || 0;
+                
+                html += `
+                <div class="entry-item">
+                    <div class="entry-header">
+                        <span class="entry-date">${formatDate(e.date)}</span>
+                        <span class="entry-type">${e.type}</span>
+                    </div>
+                    <div class="entry-route">📍 ${e.from || '-'} → ${e.to || '-'}</div>
+                    <div class="entry-details">
+                        <span>🛣️ ${e.totalKm || 0} km</span>
+                        <span>⏱️ ${e.duration || '-'}</span>
+                        <span>💰 ₹${e.amount || 0}</span>
+                        <span class="entry-total">Total: ₹${e.total}</span>
+                    </div>
+                    <div class="entry-actions">
+                        <button class="edit-btn" onclick="editEntry(${e.id})">✏️ Edit</button>
+                        <button class="delete-btn" onclick="deleteEntry(${e.id})">🗑️ Delete</button>
+                    </div>
+                </div>`;
+            });
+            
+            container.innerHTML = html;
+            document.getElementById('entryCount').textContent = entries.length + ' entries';
+            document.getElementById('sumKm').textContent = sumKm;
+            document.getElementById('sumAmt').textContent = '₹' + sumAmt;
+            document.getElementById('sumTotal').textContent = '₹' + sumTotal;
+        }
+        
+        function openEntryModal() {
+            editingId = null;
+            document.getElementById('entryModalTitle').textContent = '➕ Add Entry';
+            document.getElementById('saveEntryBtn').textContent = '💾 Save Entry';
+            clearEntryForm();
+            document.getElementById('entryDate').value = document.getElementById('startDate').value;
+            document.getElementById('entryModal').classList.add('active');
+        }
+        
+        function closeEntryModal() {
+            document.getElementById('entryModal').classList.remove('active');
+            editingId = null;
+        }
+        
+        function clearEntryForm() {
+            ['entryDate','entryFrom','entryTo','entryStartKm','entryStartTime','entryEndKm','entryEndTime','entryAmount','entryLodging','entryMeals','entryCash'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('entryType').value = 'B';
+        }
+        
+        function saveEntry() {
+            const date = document.getElementById('entryDate').value;
+            if (!date) { alert('Date select karo!'); return; }
+            
+            const startKm = parseInt(document.getElementById('entryStartKm').value) || 0;
+            const endKm = parseInt(document.getElementById('entryEndKm').value) || 0;
+            const startTime = document.getElementById('entryStartTime').value;
+            const endTime = document.getElementById('entryEndTime').value;
+            const amount = parseInt(document.getElementById('entryAmount').value) || 0;
+            const lodging = parseInt(document.getElementById('entryLodging').value) || 0;
+            const meals = parseInt(document.getElementById('entryMeals').value) || 0;
+            const cash = parseInt(document.getElementById('entryCash').value) || 0;
+            
+            const totalKm = endKm - startKm;
+            const total = amount + lodging + meals + cash;
+            
+            let duration = '';
+            if (startTime && endTime) {
+                const [sh,sm] = startTime.split(':').map(Number);
+                const [eh,em] = endTime.split(':').map(Number);
+                let mins = (eh*60+em) - (sh*60+sm);
+                if (mins < 0) mins += 1440;
+                duration = Math.floor(mins/60) + ':' + (mins%60).toString().padStart(2,'0') + 'hrs';
+            }
+            
+            const entry = {
+                id: editingId || Date.now(),
+                date,
+                type: document.getElementById('entryType').value,
+                from: document.getElementById('entryFrom').value,
+                to: document.getElementById('entryTo').value,
+                startKm, endKm, startTime, endTime,
+                startTimeFormatted: formatTime(startTime),
+                endTimeFormatted: formatTime(endTime),
+                totalKm, duration, amount, lodging, meals, cash, total
+            };
+            
+            if (editingId) {
+                const idx = userData.entries.findIndex(e => e.id === editingId);
+                if (idx !== -1) userData.entries[idx] = entry;
+            } else {
+                userData.entries.push(entry);
+            }
+            
+            saveUserData();
+            closeEntryModal();
+            loadEntries();
+            showToast(editingId ? 'Entry updated! ✓' : 'Entry added! ✓');
+        }
+        
+        function editEntry(id) {
+            const e = userData.entries.find(x => x.id === id);
+            if (!e) return;
+            
+            editingId = id;
+            document.getElementById('entryModalTitle').textContent = '✏️ Edit Entry';
+            document.getElementById('saveEntryBtn').textContent = '💾 Update Entry';
+            
+            document.getElementById('entryDate').value = e.date;
+            document.getElementById('entryType').value = e.type;
+            document.getElementById('entryFrom').value = e.from || '';
+            document.getElementById('entryTo').value = e.to || '';
+            document.getElementById('entryStartKm').value = e.startKm || '';
+            document.getElementById('entryStartTime').value = e.startTime || '';
+            document.getElementById('entryEndKm').value = e.endKm || '';
+            document.getElementById('entryEndTime').value = e.endTime || '';
+            document.getElementById('entryAmount').value = e.amount || '';
+            document.getElementById('entryLodging').value = e.lodging || '';
+            document.getElementById('entryMeals').value = e.meals || '';
+            document.getElementById('entryCash').value = e.cash || '';
+            
+            document.getElementById('entryModal').classList.add('active');
+        }
+        
+        function deleteEntry(id) {
+            if (!confirm('Delete this entry?')) return;
+            userData.entries = userData.entries.filter(e => e.id !== id);
+            saveUserData();
+            loadEntries();
+            showToast('Entry deleted! ✓');
+        }
+        
+        // Export
+        async function downloadExcel() {
+            const start = document.getElementById('exportStart').value;
+            const end = document.getElementById('exportEnd').value;
+            
+            if (!start || !end) { alert('Date range select karo!'); return; }
+            if (!userData.profile?.name) { alert('Pehle Profile mein naam daalo!'); openProfileModal(); return; }
+            
+            let entries = (userData.entries || []).filter(e => e.date >= start && e.date <= end);
+            entries.sort((a,b) => new Date(a.date) - new Date(b.date));
+            
+            if (entries.length === 0) { alert('Is date range mein koi entry nahi!'); return; }
+            
+            try {
+                const res = await fetch('/api/export', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ employee: userData.profile, entries })
+                });
+                
+                if (!res.ok) throw new Error((await res.json()).error || 'Export failed');
+                
+                const blob = await res.blob();
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `Travel_${userData.profile.name.replace(/\s+/g,'_')}_${start}_${end}.xlsx`;
+                a.click();
+                
+                showToast('Excel Downloaded! ✓');
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+        
+        // Toast
+        function showToast(msg) {
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 2500);
+        }
+    </script>
+</body>
+</html>
