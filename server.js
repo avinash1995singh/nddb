@@ -80,8 +80,8 @@ app.post('/api/export', async (req, res) => {
         // Fill Totals Row 18
         ws.getCell('G18').value = `km. ${totalKm}`;
         ws.getCell('H18').value = `Rs. ${totalAmount}`;
-        ws.getCell('I18').value = 'Rs.';
-        ws.getCell('J18').value = `Rs. ${totalLodging}`;
+        ws.getCell('I18').value = `Rs. ${totalLodging}`;
+        ws.getCell('J18').value = `Rs. ${totalMeals}`;
         ws.getCell('K18').value = `Rs. ${totalCash}`;
         ws.getCell('L18').value = `Rs. ${totalClaim}`;
         
